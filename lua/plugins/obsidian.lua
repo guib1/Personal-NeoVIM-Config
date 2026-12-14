@@ -1,21 +1,26 @@
+-- Fork mantido pela comunidade (o epwalsh/obsidian.nvim foi arquivado)
 return {
-  "epwalsh/obsidian.nvim",
-  version = "*",  -- recommended, use latest release instead of latest commit
-  lazy = true,
+  "obsidian-nvim/obsidian.nvim",
+  version = "*",
   ft = "markdown",
-  dependencies = {
-    "nvim-lua/plenary.nvim",
-  },
+  cmd = "Obsidian",
+  dependencies = { "nvim-lua/plenary.nvim" },
   opts = {
+    legacy_commands = false,
     workspaces = {
       {
         name = "notes",
-        path = "~/obsidian-vault",
+        path = "~/Documents/obsidian-vault",
       },
     },
-    -- Set to true to force the UI to use the terminal instead of a GUI (if applicable)
-    ui = {
-      enable = true,
-    }
+    completion = { nvim_cmp = true, blink = false },
+    ui = { enable = true },
   },
+  init = function()
+    -- obsidian.nvim usa conceal para os checkboxes/links em markdown
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "markdown",
+      callback = function() vim.opt_local.conceallevel = 2 end,
+    })
+  end,
 }

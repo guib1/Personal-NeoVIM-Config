@@ -17,10 +17,21 @@ vim.opt.rtp:prepend(lazypath)
 
 -- Setup lazy.nvim
 require("lazy").setup({
-	{import = "plugins"},
-	{import = "plugins.ui"},
-	{import = "plugins.languages"},
-	{import = "plugins.syntax"},
-        { "nvzone/volt" , lazy = true },
-        { "nvzone/menu" , lazy = true },
+  spec = {
+    { import = "plugins" },
+    { import = "plugins.ui" },
+    { import = "plugins.languages" },
+    { import = "plugins.syntax" },
+    { "nvzone/volt", lazy = true },
+    { "nvzone/menu", lazy = true },
+  },
+  install = { colorscheme = { "dracula-soft", "habamax" } },
+  checker = { enabled = true, notify = false }, -- checa updates em segundo plano
+  change_detection = { notify = false },
+  rocks = { enabled = false }, -- nenhum plugin precisa de luarocks
+  performance = {
+    rtp = {
+      disabled_plugins = { "gzip", "tarPlugin", "tohtml", "tutor", "zipPlugin", "netrwPlugin" },
+    },
+  },
 })

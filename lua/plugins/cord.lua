@@ -1,9 +1,9 @@
 -- Rich presence for Neo Vim
--- ATENÇÂO: Verificar caminho do discord e alterar na linha 103
 return {
   'vyfor/cord.nvim',
   enabled = true,
-  build = ':Cord update', -- Adicionada a vírgula que faltava aqui
+  event = 'VeryLazy',
+  build = ':Cord update',
   opts = {
     log_level = vim.log.levels.OFF,
     editor = {
@@ -85,9 +85,10 @@ return {
         timeout = 300000,
       },
       discord = {
+        -- nil = detecção automática (Discord nativo, Vesktop, Flatpak...)
         pipe_paths = nil,
         reconnect = {
-          enabled = false,
+          enabled = true,
           interval = 5000,
           initial = true,
         },
@@ -98,16 +99,6 @@ return {
           reset_on_update = true,
           pad = true,
         },
-      discord = {
-        pipe_paths = {
-          "/run/user/1000/app/com.discordapp.Discord/discord-ipc-0", -- Caminho para o discord via FLATPAK, verificar onde esta o caminho dele 
-        },
-        reconnect = {
-          enabled = true,
-          interval = 5000,
-          initial = true,
-        },
-      },
       },
       workspace = {
         root_markers = {

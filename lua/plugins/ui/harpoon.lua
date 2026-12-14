@@ -1,16 +1,17 @@
 return {
-    "ThePrimeagen/harpoon",
-    event = "VeryLazy",
-    dependencies = {
-        "nvim-lua/plenary.nvim"
-    },
-menu = {
-        width = vim.api.nvim_win_get_width(0) - 4,
-    },
-    config = function()
-        -- Set a vim motion to <Shift>m to mark a file with harpoon
-        vim.keymap.set("n", "<s-m>", "<cmd>lua require('harpoon.mark').add_file()<cr>", {desc = "Harpoon Mark File"})
-        -- Set a vim motion to the tab key to open the harpoon menu to easily navigate frequented files
-        vim.keymap.set("n", "<TAB>", "<cmd>lua require('harpoon.ui').toggle_quick_menu()<cr>", {desc = "Harpoon Toggle Menu"})
-    end
+  "ThePrimeagen/harpoon",
+  dependencies = { "nvim-lua/plenary.nvim" },
+  keys = {
+    -- <Shift>m marca o arquivo, <Tab> abre o menu do harpoon
+    { "<S-m>", function() require("harpoon.mark").add_file() end, desc = "Harpoon Mark File" },
+    { "<Tab>", function() require("harpoon.ui").toggle_quick_menu() end, desc = "Harpoon Toggle Menu" },
+    -- Pular direto para os 4 primeiros arquivos marcados
+    { "<leader>1", function() require("harpoon.ui").nav_file(1) end, desc = "Harpoon file 1" },
+    { "<leader>2", function() require("harpoon.ui").nav_file(2) end, desc = "Harpoon file 2" },
+    { "<leader>3", function() require("harpoon.ui").nav_file(3) end, desc = "Harpoon file 3" },
+    { "<leader>4", function() require("harpoon.ui").nav_file(4) end, desc = "Harpoon file 4" },
+  },
+  opts = {
+    menu = { width = math.floor(vim.o.columns * 0.6) },
+  },
 }
